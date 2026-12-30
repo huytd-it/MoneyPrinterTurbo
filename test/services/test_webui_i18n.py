@@ -861,6 +861,21 @@ class TestWebuiI18n(unittest.TestCase):
         }
         self.assertGreaterEqual(len(ukrainian_voices), 2)
 
+    def test_script_language_options_include_vietnamese_with_builtin_voices(self):
+        support_locales = _support_locales()
+        self.assertIsNotNone(support_locales)
+        self.assertIn("vi-VN", support_locales)
+
+        voices = json.loads(
+            (ROOT_DIR / "app" / "providers" / "tts" / "azure_voices.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        vietnamese_voices = {
+            item["name"] for item in voices if item["name"].startswith("vi-VN-")
+        }
+        self.assertGreaterEqual(len(vietnamese_voices), 2)
+
     def test_locale_files_do_not_redefine_a_translation_key(self):
         """
         同一 JSON 对象里出现重复键时，解析只保留最后一个，前一个被静默丢弃。
